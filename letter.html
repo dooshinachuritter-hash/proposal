@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #a3c4f3, #4a90e2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #003366;
+    position: relative;
+  }
+
+  /* Open button with pulse animation */
+  #openBtn {
+    padding: 15px 40px;
+    font-size: 22px;
+    border-radius: 50px;
+    border: none;
+    background: #003366;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: pulse 1.5s infinite;
+    z-index: 2;
+    position: relative;
+  }
+  #openBtn:hover {
+    background: #0055aa;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px #003366; }
+    50% { transform: scale(1.1); box-shadow: 0 0 30px #0055aa; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #003366; }
+  }
+
+  /* Letter container */
+  #letterContainer {
+    display: none;
+    width: 90%;
+    max-width: 750px;
+    padding: 30px 35px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 18px; /* smaller font */
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1s ease forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Letter lines animation */
+  .line {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideFade 0.8s forwards;
+    margin-bottom: 10px; /* spacing between lines */
+  }
+
+  .line strong {
+    font-weight: bold;
+    font-size: 20px; /* slightly bigger for bold line */
+  }
+
+  @keyframes slideFade {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Continue button */
+  #continueBtn {
+    display: none;
+    margin-top: 25px;
+    padding: 12px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    background: #003366;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #continueBtn:hover {
+    background: #0055aa;
+  }
+
+  /* Sparkles */
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff 0%, #a3c4f3 80%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<button id="openBtn">💙 Open Me 💙</button>
+
+<div id="letterContainer">
+  <div id="letterText"></div>
+  <button id="continueBtn">Let’s Keep Going...XD </button>
+</div>
+
+<script>
+  const openBtn = document.getElementById('openBtn');
+  const letterContainer = document.getElementById('letterContainer');
+  const letterText = document.getElementById('letterText');
+  const continueBtn = document.getElementById('continueBtn');
+
+  // Updated letter with proper line breaks
+  const lines = [
+    "<strong>My dearest Louuuu 💙💙 ,</strong>", 
+    "<br>",
+    " I hope this little surprise makes you smile :)",
+    " From the very beginning, you have given me so much love and care, and I want you to know how deeply grateful I am for everything you do.",
+    " Even if I don’t always say it, your efforts never go unnoticed; they mean everything to me.",
+    " Also, we had our share of fights, moments that hurt and leave us both exhausted.",
+    " But what I treasure most is that no matter how hard it gets, we always find our way back to each other.",
+    " That’s what makes us strong, and that’s why I believe in us.",
+    " I know I am still discovering parts of myself - even the messy, difficult sides - but with you, I want to grow.",
+    " I want to become the best version of myself, not just for me, but for us.",
+    " I hope you believe in that too, and continue to believe in us, even when things feel impossible.",
+    " The real journey begins now, and I want to walk it hand in hand with you, through every challenge, every joy, every moment of this lifetime.",
+    "<br>",
+    "<strong>💙 Me love youuuuu so mucccch 💙</strong>"
+  ];
+
+  // Endless sparkles
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.style.animationDuration = 2 + Math.random() * 3 + 's';
+    sparkle.style.width = sparkle.style.height = 4 + Math.random() * 4 + 'px';
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 5000);
+  }
+
+  let sparkleInterval;
+
+  openBtn.addEventListener('click', () => {
+    openBtn.style.display = 'none';
+    letterContainer.style.display = 'block';
+
+    // Start endless sparkles
+    sparkleInterval = setInterval(createSparkle, 120);
+
+    // Animate letter lines slowly
+    lines.forEach((line, i) => {
+      const span = document.createElement('span');
+      span.classList.add('line');
+      span.innerHTML = line; // use innerHTML to preserve <strong>
+      // Slow down: each line shows after 1.5s * i
+      span.style.animationDelay = `${i * 2.5}s`;
+      letterText.appendChild(span);
+    });
+
+    // Show continue button after all lines appear
+    setTimeout(() => {
+      continueBtn.style.display = 'inline-block';
+    }, lines.length * 2500 + 2000); // wait longer before showing button
+  });
+
+  continueBtn.addEventListener('click', () => {
+  window.location.href = "proposal.html";
+});
+</script>
+
+</body>
+</html>

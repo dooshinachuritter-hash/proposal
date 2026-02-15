@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Loulou 💙</title>
+
+<style>
+
+/* ====== BODY BACKGROUND ====== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+
+    /* Background Image */
+    background: url("Untitled design.png") no-repeat center center/cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== HEART RAIN CONTAINER ===== */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== INDIVIDUAL HEART ===== */
+.heart {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+/* ===== FALL ANIMATION ===== */
+@keyframes fall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ====== CENTER FORM CARD ====== */
+.container {
+    position: relative;
+    z-index: 1;
+
+    background: rgba(202, 240, 248, 0.92);
+    padding: 50px 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 420px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 1.5s ease;
+}
+
+/* ====== TITLE ====== */
+h1 {
+    margin-bottom: 20px;
+    color: #03045E;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ====== PARAGRAPH ====== */
+p {
+    color: #0077B6;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* ====== BUTTON ====== */
+button {
+    background: linear-gradient(135deg, #0077B6, #00B4D8);
+    border: none;
+    padding: 14px 40px;
+    font-size: 18px;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #03045E, #0077B6);
+    transform: scale(1.08);
+}
+
+/* ====== FADE ANIMATION ====== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 💙 HEART RAIN -->
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <h1>Hey loulou 💙</h1>
+
+    <p>
+        As you know, 16 February marks us as an official couple,  
+and it is a special day for us.  <br>
+
+So here’s a surprise for you to keep my promise ✨
+    </p>
+
+    <!-- NEXT BUTTON -->
+    <a href="page1.html">
+        <button>You Ready? 💙</button>
+    </a>
+
+</div>
+
+<!-- 💙 HEART SCRIPT -->
+<script>
+
+const heartsContainer = document.getElementById("hearts");
+
+/* Blue palette colors */
+const colors = [
+    "#03045E",
+    "#0077B6",
+    "#00B4D8",
+    "#90E0EF",
+    "#CAF0F8"
+];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+
+    /* Random horizontal position */
+    heart.style.left = Math.random() * 100 + "vw";
+
+    /* Random size */
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    /* Random blue shade */
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    /* Random fall speed */
+    heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    heartsContainer.appendChild(heart);
+
+    /* Remove after falling */
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+/* Continuous rain */
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>

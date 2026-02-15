@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Written In The Stars</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(ellipse at bottom, #03045E 0%, #000814 100%);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: #CAF0F8;
+  text-align: center;
+}
+
+/* Title */
+h1 {
+  margin-top: 60px;
+  font-size: 2.2rem;
+}
+
+/* ⭐ Hint in corner */
+#hint {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 14px;
+  color: #90E0EF;
+  opacity: 0.8;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {opacity: 0.4;}
+  50% {opacity: 1;}
+  100% {opacity: 0.4;}
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #90E0EF;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00B4D8;
+  transition: all 1.5s ease;
+}
+
+.star.clicked {
+  background: #0077B6;
+  box-shadow: 0 0 15px #00B4D8;
+}
+
+/* Fade other stars */
+.star.fade {
+  opacity: 0.08;
+  transform: scale(0.6);
+}
+
+/* Message */
+#messageBox {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(202,240,248,0.15);
+  padding: 15px 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  display: none;
+  color: #CAF0F8;
+}
+
+/* Button */
+#nextBtn {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #0077B6, #00B4D8);
+  color: white;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 0 15px #0077B6;
+  transition: 0.3s;
+}
+
+#nextBtn:hover {
+  background: linear-gradient(135deg, #03045E, #0077B6);
+  transform: translateX(-50%) scale(1.08);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ Hint -->
+<div id="hint">✨ Tap the stars ✨</div>
+
+<h1>
+Out of billions of people, <br>
+I would still choose you ✨
+</h1>
+
+<div id="messageBox"></div>
+<button id="nextBtn">From Me To You💙</button>
+
+<script>
+const messages = [
+  "Our love survived storms ⛈️",
+  "You never gave up on us 💙",
+  "You are my forever ✨",
+  "You are my once in a lifetime 💫",
+  "Even on hard days, I choose you 💕"
+];
+
+let clickedStars = 0;
+const stars = [];
+
+/* ---------- Create Random Stars ---------- */
+for (let i = 0; i < 40; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+
+  star.onclick = () => {
+    if (!star.classList.contains("clicked")) {
+      star.classList.add("clicked");
+      showMessage();
+      clickedStars++;
+
+      if (clickedStars === 6) {
+        formInitials();
+        document.getElementById("nextBtn").style.display = "block";
+      }
+    }
+  };
+
+  document.body.appendChild(star);
+  stars.push(star);
+}
+
+/* ---------- Show Message ---------- */
+function showMessage() {
+  const box = document.getElementById("messageBox");
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  box.innerText = msg;
+  box.style.display = "block";
+}
+
+/* ---------- Form Initials CLEARLY ---------- */
+function formInitials() {
+
+  /* Hide hint once solved */
+  document.getElementById("hint").style.display = "none";
+
+  const positions = [
+
+    /* V */
+    {x:20,y:40},{x:22,y:45},{x:24,y:50},{x:26,y:45},{x:28,y:40},
+
+    /* O */
+    {x:40,y:40},{x:42,y:35},{x:46,y:35},{x:48,y:40},
+    {x:48,y:48},{x:46,y:52},{x:42,y:52},{x:40,y:48},
+
+    /* D */
+    {x:60,y:35},{x:60,y:45},{x:60,y:55},
+    {x:65,y:38},{x:68,y:45},{x:65,y:52}
+  ];
+
+  /* Fade ALL stars first */
+  stars.forEach(star => star.classList.add("fade"));
+
+  /* Bring initials forward */
+  for (let i = 0; i < positions.length; i++) {
+    stars[i].style.top = positions[i].y + "vh";
+    stars[i].style.left = positions[i].x + "vw";
+    stars[i].classList.remove("fade");
+    stars[i].classList.add("clicked");
+    stars[i].style.transform = "scale(1.4)";
+  }
+}
+
+/* ---------- Next Page ---------- */
+document.getElementById("nextBtn").onclick = () => {
+  window.location.href = "letter.html";
+};
+</script>
+
+</body>
+</html>
